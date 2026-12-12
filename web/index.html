@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Runsight</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="banner" id="banner" hidden><span id="bannerText"></span><button class="btn sm" id="bannerBtn" hidden></button></div>
+
+<div class="wrap">
+  <aside class="side" id="side">
+    <div class="brand"><b class="wordmark">Runsight</b></div>
+    <nav class="nav" id="nav">
+      <a href="#home" data-nav="home"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V20H4z"/></svg></i>首页</a>
+      <a href="#library" data-nav="library"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg></i>词书与计划</a>
+      <a href="#wrong" data-nav="wrong"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/></svg></i>错词本</a>
+      <a href="#fav" data-nav="fav"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8z"/></svg></i>收藏</a>
+    </nav>
+    <div class="side-foot">
+      <span>数据文件</span>
+      <span id="sidePath">—</span>
+      <span class="saved" id="sideSaved">未连接</span>
+    </div>
+  </aside>
+  <main id="main"><div class="loading">正在加载…</div></main>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+// 走启动脚本时用模块加载；直接双击 .html 时浏览器禁止 file:// 加载模块，改用打包好的普通脚本
+(function () {
+  var isFile = location.protocol === "file:";
+  var s = document.createElement("script");
+  if (isFile) {
+    s.src = "js/app.offline.js";
+  } else {
+    s.type = "module";
+    s.src = "js/app.js";
+  }
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>
